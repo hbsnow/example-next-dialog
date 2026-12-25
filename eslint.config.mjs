@@ -1,15 +1,12 @@
 // @ts-check
-import { FlatCompat } from "@eslint/eslintrc";
 import js from "@eslint/js";
+import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
 import eslintConfigPrettier from "eslint-config-prettier";
 import perfectionist from "eslint-plugin-perfectionist";
 import unicorn from "eslint-plugin-unicorn";
 import globals from "globals";
 import tseslint from "typescript-eslint";
-
-const flatCompat = new FlatCompat({
-  baseDirectory: import.meta.dirname,
-});
 
 export default tseslint.config(
   {
@@ -28,8 +25,8 @@ export default tseslint.config(
     },
   },
   js.configs.recommended,
-  ...flatCompat.extends("next/core-web-vitals"),
-  ...flatCompat.extends("next/typescript"),
+  ...nextCoreWebVitals,
+  ...nextTypescript,
   {
     rules: {
       "no-restricted-syntax": "error",
