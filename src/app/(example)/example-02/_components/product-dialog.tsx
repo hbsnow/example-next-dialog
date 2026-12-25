@@ -1,9 +1,6 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-
-import type { Product } from "@/features/products/data";
 
 import {
   Dialog,
@@ -19,16 +16,8 @@ export function ProductDialog() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [product, setProduct] = useState<Product>();
-
-  const id = searchParams.get("id");
-
-  useEffect(() => {
-    const productId = Number(id);
-    const result = products.find((p) => p.id === productId);
-
-    setProduct(result);
-  }, [id]);
+  const productId = Number(searchParams.get("id"));
+  const product = products.find((p) => p.id === productId);
 
   return (
     <Dialog
